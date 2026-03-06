@@ -1,64 +1,109 @@
-import Image from "next/image";
+import { Sidebar } from "@/components/layout/sidebar";
+import { Topbar } from "@/components/layout/topbar";
+import { StatCard } from "@/components/dashboard/stat-card";
+import { GrowthChart } from "@/components/dashboard/growth-chart";
+import { RecentActivity } from "@/components/dashboard/recent-activity";
+import { TopLocations } from "@/components/dashboard/top-locations";
 
-export default function Home() {
+export default function Dashboard() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="flex h-screen overflow-hidden bg-background text-foreground font-sans transition-colors duration-300">
+      <Sidebar />
+      <main className="flex-1 flex flex-col overflow-y-auto no-scrollbar bg-background">
+        <Topbar />
+
+        <div className="p-8 space-y-8">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-foreground">
+              Dashboard Principal
+            </h2>
+            <p className="text-muted-foreground mt-1 font-medium">
+              Bem-vindo de volta, Carlos. Suas métricas de prospecção estão em
+              alta hoje.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <StatCard
+              title="TOTAL DE LEADS"
+              value="12.482"
+              trend="+12.5%"
+              trendType="up"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              <div className="h-16 w-full relative">
+                <svg
+                  className="w-full h-full overflow-visible"
+                  viewBox="0 0 100 30"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M0 25 Q 10 20, 20 22 T 40 10 T 60 15 T 80 5 T 100 8"
+                    fill="none"
+                    stroke="#FFD700"
+                    strokeWidth="2.5"
+                    vectorEffect="non-scaling-stroke"
+                  ></path>
+                  <path
+                    d="M0 25 Q 10 20, 20 22 T 40 10 T 60 15 T 80 5 T 100 8 V 30 H 0 Z"
+                    fill="url(#gradient-yellow-card1)"
+                    opacity="0.2"
+                  ></path>
+                  <defs>
+                    <linearGradient
+                      id="gradient-yellow-card1"
+                      x1="0"
+                      x2="0"
+                      y1="0"
+                      y2="1"
+                    >
+                      <stop offset="0%" stopColor="#FFD700"></stop>
+                      <stop
+                        offset="100%"
+                        stopColor="#FFD700"
+                        stopOpacity="0"
+                      ></stop>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </StatCard>
+
+            <StatCard
+              title="TAXA DE CONVERSÃO"
+              value="3.2%"
+              trend="-0.4%"
+              trendType="down"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <div className="flex items-end gap-2 h-10 w-full mt-2">
+                <div className="bg-border w-full h-[30%] rounded-sm"></div>
+                <div className="bg-primary/30 w-full h-[60%] rounded-sm"></div>
+                <div className="bg-primary/60 w-full h-[80%] rounded-sm"></div>
+                <div className="bg-primary w-full h-[45%] rounded-sm"></div>
+                <div className="bg-primary/80 w-full h-[90%] rounded-sm"></div>
+              </div>
+            </StatCard>
+
+            <StatCard
+              title="ROI"
+              value="420%"
+              trend="+18%"
+              trendType="up"
+              subtitle="Meta atingida: 80% do objetivo mensal"
+            >
+              <div className="w-full bg-border h-2 rounded-full overflow-hidden mt-2 mb-1">
+                <div className="bg-primary h-full w-4/5"></div>
+              </div>
+            </StatCard>
+          </div>
+
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <GrowthChart />
+            <RecentActivity />
+          </div>
+
+          <TopLocations />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <div className="h-12"></div>
       </main>
     </div>
   );
